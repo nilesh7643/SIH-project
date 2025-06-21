@@ -1,0 +1,602 @@
+
+            <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Varta - Discover India's Heritage</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #eef2f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header & Footer */
+        header,
+        footer {
+            background: linear-gradient(to right, #125c7f, #0a3d5e);
+            color: white ;
+                 padding: 1.5em 1em;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        header h1 {
+            margin: 0.5em 0;
+            font-size: 2.5em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        header h1 .icon {
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        header p {
+            font-size: 1.5em;
+            margin-top: 0;
+        }
+
+        footer {
+            margin-top: 30px;
+            font-size: 0.9em;
+            padding: 1em;
+        }
+
+        /* Navigation */
+        nav {
+            background: #4519a4;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        nav a {
+            float: left;
+            color: white;
+            text-align: center;
+            padding: 15px 20px;
+            text-decoration: none;
+            font-size: 1.1em;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        nav a:hover {
+            background-color: #5a2bbd;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* Container & Sections */
+        .container {
+            padding: 20px;
+            max-width: 1200px;
+            margin: 20px auto;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        section {
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+
+        section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        h2 {
+            color: #125c7f;
+            margin-bottom: 20px;
+            font-size: 2em;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        /* Dropdowns */
+        .select-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .select-group label {
+            flex-basis: 100%;
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 5px;
+            font-size: 1.1em;
+        }
+
+        .select-group select {
+            flex-grow: 1;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1em;
+            background-color: #fcfcfc;
+            appearance: none;
+            /* Remove default arrow */
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23000%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13.2-6.2H18.6c-5%200-9.3%201.8-13.2%205.8C1.5%2069.4%200%2073.4%200%2077.5c0%204.1%201.5%208.1%204.3%2010.9l128%20128c3.2%203.2%207%204.3%2010.9%204.3s7.7-1.1%2010.9-4.3l128-128c3-3.2%204.3-7%204.3-10.9%200-4-1.3-7.8-4.3-10.9z%22%2F%3E%3C%2Fsvg%3E');
+            background-repeat: no-repeat;
+            background-position: right 10px top 50%;
+            background-size: 12px;
+            cursor: pointer;
+        }
+
+        @media (min-width: 768px) {
+            .select-group label {
+                flex-basis: auto;
+            }
+        }
+
+
+        /* Places Display */
+        #places {
+            margin-top: 30px;
+            display: grid;
+            gap: 25px;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        }
+
+        .place {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .place:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .place h3 {
+            color: #0a3d5e;
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .place-images {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .place-images img {
+            max-width: 100%;
+            height: 150px;
+            /* Consistent height for images */
+            border-radius: 8px;
+            object-fit: cover;
+            /* Ensures images fill their space */
+            border: 1px solid #eee;
+            transition: transform 0.2s ease;
+             
+        }
+
+        .place-images img:hover {
+            transform: scale(1.02);
+        }
+
+        .place p {
+            font-size: 0.95em;
+            color: #666;
+            flex-grow: 1;
+            /* Allows paragraph to take available space */
+        }
+
+        /* About Section */
+        #about ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        #about ul li {
+            background: #f9f9f9;
+            margin-bottom: 10px;
+            padding: 10px 15px;
+            border-left: 5px solid #125c7f;
+            border-radius: 4px;
+        }
+
+        /* Feedback Form */
+        form {
+            background: #ffffff;
+            padding: 30px;
+            margin-top: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        form label {
+            display: block;
+            margin: 15px 0 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        form input[type="text"],
+        form input[type="email"],
+        form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1em;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        form input[type="text"]:focus,
+        form input[type="email"]:focus,
+        form textarea:focus {
+            border-color: #4519a4;
+            box-shadow: 0 0 5px rgba(69, 25, 164, 0.3);
+            outline: none;
+        }
+
+        form textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        form input[type="submit"] {
+            background: #4519a4;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        form input[type="submit"]:hover {
+            background-color: #5a2bbd;
+            transform: translateY(-2px);
+        }
+
+        /* Message for empty selections */
+        .message-prompt {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            font-style: italic;
+            font-size: 1.1em;
+            background: #fdfdfd;
+            border-radius: 8px;
+            border: 1px dashed #ddd;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1><i class="fas fa-compass icon"></i> Varta - Discover India's Heritage</h1>
+        <p>Select your state/city to explore India's Temples, Heritage and culture.</p>
+            <p></p>🚧 Still exploring... just like you!
+Some hidden places may be missing — we’re building Varta with real travelers like you.
+💡 Know a place we should add?
+👉 [Suggest a Spot]. </p>
+    </header>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#feedback">Feedback</a>
+    </nav>
+
+    <div class="container">
+        <section id="home">
+            <h2>Explore Destinations</h2>
+            <div class="select-group">
+                <label for="state">State:</label>
+                <select id="state" onchange="updateCities()">
+                    <option value="">Select State</option>
+                    <option value="Uttar Pradesh">Uttar Pradesh</option>
+                    <option value="Bihar">Bihar</option>
+                    <option value="Rajasthan">Rajasthan</option>
+                    <option value="Maharashtra">Maharashtra</option>
+                    <option value="Karnataka">Karnataka</option>
+                    <option value="Tamil Nadu">Tamil Nadu</option>
+                    </select>
+
+                <label for="city">City:</label>
+                <select id="city" onchange="showPlaces()">
+                    <option value="">Select City</option>
+                    </select>
+            </div>
+
+            <div id="places"></div>
+        </section>
+
+        <section id="about">
+            <h2>About Varta</h2>
+            
+                <p>Varta is your smart travel companion—designed to help you explore the hidden gems, historical wonders, and spiritual hubs of Indian cities, starting with Uttar Pradesh. Whether you’re a first-time visitor or a curious local, Varta makes it easy to discover temples, ghats, forts, and cultural hotspots with detailed descriptions, vivid images, and a clean user-friendly design.
+
+              Unlike complicated travel apps, Varta skips the clutter. No login, no confusion—just select your state and city, and start exploring.
+
+              <p></p>Built by a student with a passion for travel and technology, Varta is more than an app—it's a mission to preserve stories, places, and culture for future generations. We aim to make tourism digital, simple, and authentic.</p>
+
+            <p>Varta was born out of a simple observation — planning a trip in India can be a real hassle. </p>
+           <p> Tourists often find themselves lost between dozens of websites, YouTube videos, travel blogs, and outdated guides
+                — all just to figure out where to go, what to see, and what’s worth their time.</p>
+
+            <p>The truth is: Trip planning shouldn't feel like a second job.</p>
+
+            <p>That’s why we created Varta — a smart, simplified travel guide built for the modern explorer.
+                With Varta, you don’t need to bounce between tabs or apps. Everything you need is in one place — curated
+                destinations, real photos, rich descriptions, and soon even videos and reviews — all presented in a
+                clean, user-friendly interface.</p>
+
+            <p>✨ Why Varta is Different</p>
+            <ul>
+                <li>✅ One-stop destination for all tourist information</li>
+                <li>🏞️ Covers hidden gems as well as famous spots</li>
+                <li>🧭 Curated insights, not cluttered content</li>
+                <li>📱 Simple, no-login-needed Browse</li>
+                <li>🧠 Designed for tourists, powered by local data.</li>
+            </ul>
+        </section>
+
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <p>Email: info@varta.com | Phone: +91-7643960047</p>
+        </section>
+
+        <section id="feedback">
+            <h2>Feedback Form</h2>
+            <form>
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="feedback">Feedback:</label>
+                <textarea id="feedback" name="feedback" rows="4" required></textarea>
+
+                <input type="submit" value="Submit">
+            </form>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Varta. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const placesData = {
+            "Uttar Pradesh": {
+                varanasi: [
+                    {
+                        name: "Varanasi: Where Time Stands Still, and the Soul Awakens",
+                        desc: "Varanasi, also known as Kashi or Banaras, is one of the oldest living cities in the world and a sacred destination for Hindus. Located along the banks of the Ganga River, it is famous for its ghats, particularly Dashashwamedh Ghat and Assi Ghat, where visitors experience spiritual rituals like Ganga Aarti and early morning Subah-e-Banaras. The Kashi Vishwanath Temple, dedicated to Lord Shiva, draws millions of devotees every year. Tourists can take boat rides during sunrise and sunset, visit Sarnath (a Buddhist pilgrimage site nearby), and shop for world-renowned Banarasi sarees, brass idols, and handicrafts at Godowlia and Thatheri Bazar. Street food like kachori-sabzi, Banarasi paan, tamatar chaat, and lassi are not to be missed. Varanasi is best visited between October and March when the weather is pleasant. It is well-connected by air (Lal Bahadur Shastri International Airport), rail, and road. A ropeway transport system is also under development to improve connectivity. Walking through the narrow alleys reveals a deep fusion of spirituality, tradition, art, and music.",
+                        images: ["varanasi image.png", "varanasi junction.jpg",],
+                        timing:"Kashi Vishwanath Temple – Vishwanath Gali (3 AM–11 PM):Annapurna Devi Temple – Beside Vishwanath temple:Sankat Mochan Hanuman Mandir – Lanka Road:Kal Bhairav Mandir – Near Visheshwarganj:Durga Mandir (Durga Kund) – Near Assi Ghat:Tulsi Manas Mandir – Walking distance from Durga Mandir:Bharat Mata Mandir – Near Mahatma Gandhi Kashi Vidyapith",
+                        location:"Location:-Varanasi Junction (BSB), the main railway station of the city, is located in the Cantonment area, near Varuna Bridge and Sigra. It’s well-connected to all major parts of Varanasi and is about 4 km from Dashashwamedh Ghat and 5 km from Kashi Vishwanath Temple. Varanasi City Station (BCY) is a smaller station situated near Lahartara, around 3 km from Varanasi Junction, and mostly serves local or regional trains. Both stations are accessible by auto-rickshaw, taxi, and city buses.",
+                        tips:"Tips:- 1.Early arrivals/departures : Both BSB(Varanasi Junction) and BCY(Varansi City) have several trains operating after midnight—plan accordingly and stay alert. 2. Connectivity: BCY's local train to BSB is handy (5-minute ride), ideal for switching stations quickly. 3.Facilities:BSB offers free Wi-Fi —great for travelers waiting for train connections.Both stations are served by rickshaws, taxis, auto-rickshaws—readily available."
+                        
+                    },
+                    {
+                        name: "Kashi Vishwanath Temple – The Eternal Flame of Shiva",
+                        desc: "A sacred temple dedicated to Lord Shiva. It is believed that a glimpse of the Jyotirlinga at Kashi Vishwanath can grant moksha (liberation). Where every breath is a chant and every step is a prayer — Kashi Vishwanath is where the divine dwells. Kashi Vishwanath is not visited, it’s experienced.",
+                        images: ["kashi vishwanath temple.jpg", "vishwanath mandir.jpg"],
+                        timing:"Timings:-Open daily from 03:00 AM to 11:00 PM",
+                        location:"Location: Vishwanath Gali, near Dashashwamedh Ghat, central Varanasi",
+                        tips:"Tips:Arrive between 4–5 AM via the Ghat Gate to avoid long queues:Keep belongings minimal—lockers available just outside the corridor:Phones, cameras, belts, bags are not permitted inside "
+                    },
+                        {  name:"Ghats of Varanasi: The heart and soul of the city, these riverfront steps along the Ganges are where much of Varanasi's spiritual and daily life unfolds",
+                            desc: "Dashashwamedh Ghat, Assi Ghat, Manikarnika Ghat, Panchganga Ghat, Man Mandir ghat, Harishchandra Ghat, Darbhanga Ghat, Munshi Ghat, Ahilyabai Ghat, Scindia Ghat, Tulsi Ghat, Kedar Ghat, Shivala Ghat,",
+                       images:[ ""],
+                    
+                        },
+                        {
+                        name: "Dashashwamedh Ghat – The Heartbeat of Varanasi's Spiritual Aura",
+                        desc: "Famous for Grand Ganga Aarti, mythological significance of Lord Brahma's ten-horse sacrifice, vibrant spiritual atmosphere, and scenic boat rides on the Ganges. Near Kashi Vishwanath Temple, Varanasi. Evening (6:30 PM - 8:00 PM) for the Ganga Aarti. Early morning (5:00 AM - 7:00 AM) for peaceful boat rides.",
+                        images: ["GANGA AARTI GHAT.jpg", "Ga2.jpg"]
+                    },
+                    {
+                        name: "Manikarnika Ghat - Where Life Ends, and Salvation Begins",
+                        desc: "The primary cremation ghat. Manikarnika Ghat is the most sacred cremation ground in Varanasi and one of the oldest ghats along the River Ganges. Hindus believe that anyone cremated here attains moksha, or liberation from the cycle of birth and death. According to mythology, the ghat was created by Lord Vishnu, and it is where a divine earring (Manikarnika) of Goddess Parvati is said to have fallen. It’s a deeply spiritual place where funeral pyres burn continuously, symbolizing the eternal truth of life and death. Despite its solemn atmosphere, the ghat attracts pilgrims, spiritual seekers, and those interested in experiencing one of Hinduism’s most sacred traditions. Visitors are urged to observe with respect and sensitivity.",
+                        images: ["manikarnika_ghat_1.jpg", "manikarnika_ghat_2.jpg"]
+                    },
+                    
+                    { name: "Assi Ghat - The Soulful Gateway TO Spiritual Varanasi"
+                    , desc: "A peaceful Ghat popular for morning rituals.si Ghat is a peaceful and spiritual spot in Varanasi where the Ganga meets the Assi River. Known for its morning yoga, classical music, and evening Ganga aarti, it’s a favorite place for pilgrims, tourists, and students alike. Surrounded by cafes and culture, it reflects the soulful spirit of Banaras.",
+                     images: ["assi_ghat_1.jpg"]
+                     },
+                    { name: "Panchganga Ghat – The Sacred Confluence of Five Rivers",
+                    desc: "Where five rivers are believed to meet.Panchganga Ghat is a spiritually significant and ancient ghat in Varanasi, believed to be the confluence of five sacred rivers — Ganga, Yamuna, Saraswati, Kirana, and Dhutpapa. Although not all are visible today, scriptures mention this place as a divine meeting point of these rivers, making it one of the most holy spots in the city.The ghat is home to the majestic Alamgir Mosque, built by Mughal emperor Aurangzeb on the site of a former Vishnu temple. Despite its Islamic architecture, the site remains deeply rooted in Hindu tradition and reverence.Saint Tulsidas, the great poet and author of Ramcharitmanas, is said to have meditated here. Panchganga Ghat holds a unique place in Varanasi’s spiritual map as a blend of myth, history, and harmony between cultures.",
+                     images: ["panchganga_ghat_1.jpg"]
+                    },
+                    { name: "Man Mandir Ghat– Where Stars Meet the Sacred",
+                     desc: "Known for its historic observatory.Man Mandir Ghat, built by Raja Man Singh of Amer around 1600 CE, is a prominent ghat in Varanasi. It features a grand palace and the historic Jantar Mantar observatory (built by Sawai Jai Singh II in 1710 CE) for astronomical studies. The ghat holds significant cultural and religious importance, with temples and is a site for holy dips in the Ganges, especially during festivals. It is now maintained by the Archaeological Survey of India",
+                      images: ["man_mandir_ghat_1.jpg"] 
+                    },
+                    { name: "Scindia Ghat– Where Myths Sink and History Speaks",
+                     desc: "Famous for the partially submerged Shiva temple.Scindia Ghat is one of Varanasi’s most visually striking ghats, known for its partially submerged Shiva temple, which mysteriously leans into the Ganges. Built by the Scindia (Shinde) dynasty of Gwalior, this ghat offers a peaceful alternative to the more crowded neighboring ghats.The tilted temple, believed to have sunk due to construction miscalculations or the soft riverbank, adds a sense of myth and wonder to the landscape. The ghat is popular for quiet reflection, spiritual walks, and unique photographyDespite its lesser-known status, Scindia Ghat holds deep mythological roots. It is said to be close to the mythical site of Agni Kunda, where Lord Agni (the Fire God) is believed to have appeared. The ghat represents the interplay of human architecture and divine mystery.",
+                      images: ["scindia_ghat_1.jpg"] 
+                    },
+                    { name: "Tulsi Ghat – A Symbol of Spiritual Peace in Varanasi",
+                     desc: "Associated with poet Tulsidas.Tulsi Ghat is a sacred and historical ghat in Varanasi, named after the great saint and poet Goswami Tulsidas, the author of the epic Ramcharitmanas. It is not only known for holy dips in the Ganges but also for its spiritual and religious significance.Legend says that Tulsidas composed the Ramcharitmanas here and even had divine visions of Lord Hanuman at this very spot. The nearby Hanuman Temple draws many devotees and spiritual seekers. The ghat is famous for traditional Ramleela performances, especially during Shravan and Navratri festivals, attracting large crowds.",
+                      images: ["tulsi_ghat_1.jpg"]
+                     },
+                     { name: "Harishchandra Ghat – The Eternal Flame of Truth and Salvation",
+                        desc: "Harishchandra Ghat is one of the oldest and most sacred cremation ghats in Varanasi. It is deeply associated with King Harishchandra, known in Hindu mythology for his unwavering commitment to truth and duty. According to legends, he once worked at this very ghat to uphold his dharma and honesty.Alongside Manikarnika Ghat, Harishchandra Ghat is one of the few places where cremations take place 24/7. Hindus believe that those cremated here attain moksha (liberation from the cycle of rebirth).This ghat holds deep spiritual value and is a powerful reminder of the impermanence of life and the path of truth.",
+                    images: [""]
+                    },
+                    { name: "Darbhanga Ghat – Royal Elegance on the Ganges",
+                        desc: "Darbhanga Ghat is one of the most visually stunning ghats in Varanasi, known for its grand palace architecture and serene surroundings. It was built in the early 20th century by the royal family of Darbhanga (Bihar), who constructed a magnificent sandstone palace right on the banks of the Ganges.The ghat reflects a perfect blend of royalty and spirituality, with its majestic structure offering panoramic views of the river and the ghats. The Chauki, arches, and carved pillars give a unique heritage charm to this place.",
+                    images: [""]
+                    },
+                    {name: "Kedar Ghat– Sacred Shores of South Indian Devotion",
+                        desc: "Kedar Ghat is one of the oldest and most revered ghats in Varanasi, especially popular among South Indian pilgrims. It is named after Lord Kedareshwar (Shiva), and the Kedareshwar Temple situated here is a major spiritual attraction. This temple is built in Dravidian (South Indian) style, making it architecturally unique among Varanasi’s ghats.The ghat is considered highly sacred for performing Ganga Snan (holy bath), and people believe that bathing here is equivalent to visiting the Kedarnath shrine in the Himalayas.Kedar Ghat holds strong cultural ties with South India. Pilgrims from Tamil Nadu and other southern states often visit this place during their spiritual journey in Kashi. The temple and ghat both symbolize faith, purity, and connection to Lord Shiva.",
+                    images: [""]
+                    },
+                    {name: "Shivala Ghat - A Blend of Spiritual Calm and Historic Charm",
+                        desc: "Shivala Ghat is a quiet and less crowded ghat along the Ganges in Varanasi, perfect for travelers looking for spiritual peace and scenic beauty. The name “Shivala” comes from its connection to Lord Shiva, and several small temples around the ghat are dedicated to him.The ghat is also home to the Shivala Palace, built by the Nepali royal family, which showcases beautiful colonial-era architecture. Though now faded with time, the palace adds a royal backdrop to this peaceful ghat.",
+                    images: [""]
+                    },
+                    {name: "Namo Ghat– Varanasi’s New Icon of Modern Spirituality",
+                        desc: "Namo Ghat is one of the newest and most iconic riverfront developments in Varanasi, blending tradition with modern aesthetics. The ghat is named after Prime Minister Narendra Modi, with “Namo” being a popular reference. Designed with wide promenades, clean steps, and impressive architecture, it offers a refreshing experience of the Ganges.The main attraction is the massive folded hands sculpture (Pranam Mudra), representing Indian hospitality and culture. With well-lit paths, gardens, and riverside benches, this ghat is a favorite for tourists, photographers, and locals alike.While not a traditional religious ghat, Namo Ghat is a symbol of Varanasi’s urban transformation—a clean, artistic, and visitor-friendly space that respects heritage while embracing the future.",
+                    images: [""]
+                    },
+
+                   { name: "Sankat Mochan Hanuman Mandir  -(Sankat Mochan – Remover of Troubles),  Location: Near BHU, Lanka, Varanasi, Uttar Pradesh, Timings: 5:00 AM – 10:00 PM (Daily)",
+                  desc: "Sankat Mochan Hanuman Mandir is one of the most iconic and spiritually significant temples in Varanasi. Founded in the early 16th century by the great saint-poet Goswami Tulsidas, the composer of Ramcharitmanas, the temple is dedicated to Lord Hanuman, the symbol of strength, devotion, and loyalty.The name “Sankat Mochan” means “Reliever of Troubles”, and it is believed that sincere prayers offered here help devotees overcome challenges, fears, and negative energies.evotees visit especially on Tuesdays and Saturdays, which are considered highly auspicious for worshipping Lord Hanuman.Recitation of Hanuman Chalisa, Sundarkand, and continuous chanting creates a deeply spiritual atmosphere in the temple.It is a common belief that tying a red thread (mauli) and offering sindoor (vermillion) to Hanumanji here brings blessings and strength.  Tourist Tip: Don’t miss the spiritual aarti and the distribution of boondi laddoo prasad. Visit in early morning or during evening aarti for the best experience.",
+                 images: [""]
+},
+                  { name: "Annapurna Devi Mandir – The Goddess Who Feeds the World, near Kashi Vishwanath",
+                 desc: "Annapurna Devi Mandir is dedicated to Goddess Annapurna, the divine mother and the goddess of food and nourishment. Located near the sacred Kashi Vishwanath Temple, this temple holds a special place in the hearts of the people of Varanasi.According to legend, Goddess Annapurna once fed Lord Shiva himself, symbolizing that even the mightiest need nourishment. The temple stands as a reminder that no one should go hungry, and offering food here is considered a powerful act of charity and devotion.Locals believe that worshipping Annapurna ensures a life free from hunger and scarcity. Pilgrims often donate food or perform annadaan (food donation) here to seek the goddess's blessings.Temple Timings:📌 Aarti Timings (may vary slightly): Mangala Aarti: 4:30 AM , Shringar Aarti: Around 8:00 AM ,Sandhya Aarti (Evening Aarti): 6:30 PM – 7:00 PM",
+                 images: [""] 
+                }, 
+                  { name: "Kal Bhairav Mandir – Fierce form of Lord Shiva, guardian of the city",
+                  desc: "Kaal Bhairava is considered the - Kotwal (guardian or protector) of Kashi and no one can stay in Kashi without his permission, as per ancient beliefs. Lord Kaal Bhairava is a fierce form of Lord Shiva, and he is worshipped as the protector of time and the destroyer of evil.This temple is one of the oldest and most revered shrines in Varanasi, deeply connected to the Shaiva tradition.Morning: 5:00 AM – 1:30 PMEvening: 4:30 PM – 9:30 PM(Timings may slightly vary on special occasions and festivals.)It is believed that without the darshan of Kaal Bhairava, any spiritual journey or pilgrimage in Kashi is incomplete.People worship here to get rid of negative energy, evil spirits, and legal issues.Photography inside the temple is usually not allowed.You can click photos of the entrance and the surrounding area.",
+                 images: [""]
+                }
+      
+                ],
+                lucknow: [
+                    { name: "Bara Imambara", desc: "An architectural marvel built in the 18th century.", images: ["bara_imambara_1.jpg"] },
+                    { name: "Rumi Darwaza", desc: "A majestic gateway representing Awadhi architecture.", images: ["rumi_darwaza_1.jpg"] },
+                    { name: "Ambedkar Memorial Park", desc: "A grand memorial dedicated to Dr. B. R. Ambedkar.", images: ["ambedkar_park_1.jpg"] },
+                    { name: "Chhota Imambara"},
+                    
+                ],
+                mathura: [
+                    { name: "Shri Krishna Janmabhoomi Temple", desc: "The Birthplace of Lord Krishna.", images: ["krishna_janmabhoomi_1.jpg"] },
+                    { name: "Dwarkadhish Temple", desc: "A beautiful Temple dedicated to Lord Krishna.", images: ["dwarkadhish_temple_1.jpg"] },
+                    { name: "Vishram Ghat", desc: "A holy Ghat on the banks of Yamuna River.", images: ["vishram_ghat_1.jpg"] },
+                    { name: "Gita Mandir", desc: ""},
+                    { name: "Bhuteshwar Mahadev Temple", desc:""},
+                    { name }
+
+
+                ],
+                ayodhya: [
+                    { name: "Ram Janmabhoomi", desc: "Believed to be the birthplace of Lord Rama.", images: ["ram_janmabhoomi_1.jpg"] },
+                    { name: "Hanuman Garhi", desc: "A prominent temple dedicated to Lord Hanuman.", images: ["hanuman_garhi_1.jpg"] },
+                    { name: "Kanak Bhawan", desc: "A famous temple in Ayodhya devoted to Lord Rama and Sita.", images: ["kanak_bhawan_1.jpg"] }
+                ]
+            },
+            "Rajasthan": {
+            },
+            
+            
+            
+            
+            // Add more states and their cities here
+        };
+
+        function updateCities() {
+            const stateSelect = document.getElementById("state");
+            const citySelect = document.getElementById("city");
+            const selectedState = stateSelect.value;
+            const placesContainer = document.getElementById("places");
+
+            // Clear existing city options and reset to default
+            citySelect.innerHTML = '<option value="">Select City</option>';
+            placesContainer.innerHTML = '<p class="message-prompt">Please select a state and then a city to discover places.</p>';
+            document.title = "Varta - Discover India's Heritage"; // Reset title
+
+            if (selectedState) {
+                const citiesInState = placesData[selectedState];
+                if (citiesInState) {
+                    for (const cityCode in citiesInState) {
+                        const cityName = cityCode.charAt(0).toUpperCase() + cityCode.slice(1);
+                        const option = document.createElement("option");
+                        option.value = cityCode;
+                        option.textContent = cityName;
+                        citySelect.appendChild(option);
+                    }
+                } else {
+                    placesContainer.innerHTML = `<p class="message-prompt">No cities found for ${selectedState}. Please select another state.</p>`;
+                }
+            }
+        }
+
+        function showPlaces() {
+            const stateSelect = document.getElementById("state");
+            const citySelect = document.getElementById("city");
+            const selectedState = stateSelect.value;
+            const selectedCity = citySelect.value;
+            const placesContainer = document.getElementById("places");
+
+            placesContainer.innerHTML = ''; // Clear previous content
+
+            if (!selectedState || !selectedCity) {
+                placesContainer.innerHTML = '<p class="message-prompt">Please select both a state and a city to see the places.</p>';
+                document.title = "Varta - Discover India's Heritage"; // Reset title if not fully selected
+                return;
+            }
+
+            const places = placesData[selectedState]?.[selectedCity]; // Optional chaining for safer access
+
+            if (places && places.length > 0) {
+                placesContainer.innerHTML = places.map(place => {
+                    const imagesHtml = place.images && place.images.length > 0 ?
+                        place.images.map(imageSrc =>
+                            `<img src="${imageSrc}" alt="${place.name} image" onerror="this.onerror=null;this.src='placeholder.jpg';">`
+                        ).join('') :
+                        `<img src="placeholder.jpg" alt="No image available" style="height: 150px; object-fit: contain; border: none;">`; // Fallback if no images
+                    return `
+                        <div class="place">
+                            <h3>${place.name}</h3>
+                            <div class="place-images">
+                                ${imagesHtml}
+                            </div>
+                            <p>${place.desc}</p>
+                            <p>${place.timing}</p>
+                            <p>${place.location}</p>
+                            <p>${place.tips}</p>
+                        </div>
+                    `;
+                }).join('');
+
+                // Scroll to the places section for better UX
+                placesContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+                // Update page title
+                document.title = `Varta - Explore ${selectedCity.charAt(0).toUpperCase() + selectedCity.slice(1)}, ${selectedState}`;
+
+            } else {
+                placesContainer.innerHTML = `<p class="message-prompt">No detailed information found for ${selectedCity.charAt(0).toUpperCase() + selectedCity.slice(1)}, ${selectedState} yet. Check back soon!</p>`;
+                document.title = `Varta - Explore ${selectedCity.charAt(0).toUpperCase() + selectedCity.slice(1)}, ${selectedState}`;
+            }
+        }
+
+        // Initialize display on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCities(); // Populates initial cities (will be just "Select City" initially)
+            // Set initial message for places container
+            document.getElementById("places").innerHTML = '<p class="message-prompt">Welcome to Varta! Select a state and city above to begin your exploration.</p>';
+        });
+    </script>
+</body>
+
+</html>
